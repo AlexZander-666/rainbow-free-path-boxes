@@ -1,0 +1,12 @@
+name = "box85"
+version = "1.0.0"
+defaultTargets = ["Box85"]
+
+[[lean_lib]]
+name = "Box85"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Contract"
