@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A rainbow-free coloring with two blue layers on a product of paths},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\dist}{\mathop{\rm dist}}
+\setlength{\parindent}{1.2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A rainbow-free coloring with two blue layers\\[4pt] on a product of paths\par}
+\medskip
+{\large Bowen Zuo and Xiaojuan Luo}\\[3pt]
+East China University of Science and Technology\\
+{\small\texttt{blackwhitez246@gmail.com}\quad\texttt{luoxj@ecust.edu.cn} (corresponding author)}\\[4pt]
+27 December 2026
+\end{center}
+\begin{abstract}
+We ask whether every rainbow-free exact three-coloring of a product of long paths has two color classes that are single spheres about opposite corners. On the $6$ by $7$ grid one can color two complete layers blue, keep the opposite corner green, and color all remaining vertices red. This defeats the proposed description even if the radii are unrestricted. We give a short proof and a Lean verification of the counterexample.
+\end{abstract}
+
+\section*{The single-sphere question}
+Let $P_n$ have $n$ vertices. For integers $r\ge 2$ and $L_i\ge 3$, identify the vertices of the Cartesian product of the $P_{L_i+1}$ with
+\[
+ X=\prod_{i=1}^r\{0,\ldots,L_i\},\qquad
+ d(x,y)=\sum_{i=1}^r |x_i-y_i|,\qquad D=\sum_{i=1}^r L_i .
+\]
+Each edge changes one coordinate by one, and adjusting the coordinates in turn realizes $d$. Write $S_a(p)=\{x\in X:d(p,x)=a\}$. A coloring is exact if it uses all three colors. It is rainbow-free if no three differently colored vertices $x,y,z$ satisfy $d(x,y)=d(y,z)$. The center $y$ need not lie on a shortest path from $x$ to $z$.
+
+For two long paths, Rehm, Schulte and Warnberg \cite[Theorem 5.4]{R} give the anti-van der Waerden number $4$. Ansaldi et al.\ \cite[Theorem 1.7]{A} give this value throughout the range above. This threshold guarantees a rainbow-free exact three-coloring. For odd diameter the construction in \cite[Lemma 3.1]{A} singles out two opposite corners. We ask the following stronger structural question here.
+
+\medskip
+\noindent\textit{Question.} For each such box and each exact three-coloring, is being rainbow-free equivalent to the following condition? After one permutation of the colors the blue and green classes equal $S_a(p)$ and $S_b(q)$, respectively, and the rest is red, where $\{p_i,q_i\}=\{0,L_i\}$ for every $i$, $a,b$ are nonnegative integers, and
+\[
+  D-a-b \text{ is positive and odd},\qquad
+  \max(2a+b,a+2b)<\min_i L_i .
+\]
+\begin{theorem}
+The necessity direction fails on $P_6\square P_7$. In fact two of the color classes in the example below cannot even be contained in single corner spheres.
+\end{theorem}
+\newpage
+\section*{The coloring and proof}
+Put $s(i,j)=i+j$ and $q=(5,6)$. Color the vertices of levels $0$ and $2$ blue, color $q$ green, and color every other vertex red. The rows below are indexed by $i=0,\ldots,5$ and the columns by $j=0,\ldots,6$.
+\[
+\begin{array}{ccccccc}
+ B&R&B&R&R&R&R\\
+ R&B&R&R&R&R&R\\
+ B&R&R&R&R&R&R\\
+ R&R&R&R&R&R&R\\
+ R&R&R&R&R&R&R\\
+ R&R&R&R&R&R&G
+\end{array}
+\qquad
+\begin{array}{ll}
+\text{Blue}&(0,0),(0,2),(1,1),(2,0)\\[2pt]
+\text{Green}&(5,6)\\[2pt]
+\text{Red}&37\text{ remaining vertices}
+\end{array}
+\]
+\begin{proof}
+All three classes are nonempty. Fix any blue vertex $u$ and red vertex $v$. We check the three possible centers of a rainbow triple.
+
+\smallskip
+\noindent\emph{Green center.} Since $d(q,x)=11-s(x)$, equality of the distances from $q$ to $v$ and $u$ would give $s(v)=s(u)$. Both blue levels are complete, so $v$ would be blue.
+
+\smallskip
+\noindent\emph{Blue center.} Each coordinate of $u$ is at most $2$, strictly below half the corresponding side length. Thus the upper endpoint is the unique farthest coordinate in each interval. Summing, $q$ is the unique farthest vertex from $u$, so $d(u,v)<d(u,q)$.
+
+\smallskip
+\noindent\emph{Red center.} Reducing absolute differences modulo two yields
+\[
+ d(v,u)+d(v,q)\equiv d(u,q)\equiv 1\pmod 2 ,
+\]
+since $d(u,q)$ is $9$ or $11$. Equal distances would give an even sum.
+
+Finally, the first coordinate of any corner is $0$ or $5$. Hence the distances from that corner to the blue vertices $(0,0),(2,0)$ differ by two. Its distances to the red vertices $(3,0),(4,0)$ differ by one. Only green can be a single corner sphere. A permutation cannot supply the two distinct classes required.
+\end{proof}
+
+\noindent\textbf{Scope and verification.}
+This answers the question posed here and leaves the sufficiency direction open in this note. In Lean 4.36.0, \texttt{Box85.witness} proves exactness, rainbow-freeness and failure of representation for the displayed coloring. The theorem \texttt{Box85.refutation} negates the universally quantified equivalence. The proof uses only Lean's core library.
+
+\smallskip
+\noindent\small\textbf{Contributions.} Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo oversaw the research direction. AI assisted with writing code and preparing the manuscript. No grant number is listed.
+\begin{thebibliography}{2}\small
+\bibitem{A} K. Ansaldi, E. Bela, A. Halfpap, E. Heath, G. McCourt and N. Warnberg.
+Anti-van der Waerden numbers of products of paths and cycles.
+\href{https://arxiv.org/abs/2612.22574v1}{arXiv:2612.22574v1}, 2026.
+\bibitem{R} H. Rehm, A. Schulte and N. Warnberg. Anti-van der Waerden numbers of graph products.
+\href{https://ajc.maths.uq.edu.au/pdf/73/ajc_v73_p486.pdf}{Australas. J. Combin. \textbf{73} (2019), 486--500}.
+\end{thebibliography}
+\end{document}

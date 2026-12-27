@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of this software used."
+type: software
+title: "A rainbow-free coloring with two blue layers on a product of paths"
+version: 1.0.0
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+    email: blackwhitez246@gmail.com
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+repository-code: https://github.com/AlexZander-666/rainbow-free-path-boxes
+license: Apache-2.0
