@@ -1,0 +1,70 @@
+{
+  "arch": "aarch64",
+  "build_log_sha256": "c7c4c20983a4448ac3390dc58d4893908a6dea854db5df2c0764970127b08b0f",
+  "cache": "Lean toolchain only. Fresh project checkout, no external packages.",
+  "claims": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "canonical_declaration": "Box85.InstanceFailure",
+      "claim_id": "path-box-example",
+      "lean_file": "lean/Box85.lean",
+      "natural_statement": "For every integer r >= 2, side lengths L_i >= 3 and surjective coloring of the product of integer intervals [0,L_i] with three colors, let Free exclude all differently colored x,y,z with equal Manhattan distances d(x,y)=d(y,z). Let Representable require a single permutation of colors with blue and green exactly spheres of nonnegative integer radii a,b about coordinatewise opposite corners, all others red, D=sum L_i, D-a-b positive odd and max(2a+b,a+2b)<min L_i. For L=(5,6), coloring levels i+j=0,2 blue, (5,6) green and the rest red is surjective and Free and fails Representable.",
+      "proof_declaration": "Box85.witness",
+      "statement_hash": "5c76a40c2665b37b4380790a23ef2d3a931f418af0e3fb119821cfda58581918"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "canonical_declaration": "Box85.Failure",
+      "claim_id": "path-box-equivalence",
+      "lean_file": "lean/Box85.lean",
+      "natural_statement": "For every integer r >= 2, side lengths L_i >= 3 and surjective coloring of the product of integer intervals [0,L_i] with three colors, let Free exclude all differently colored x,y,z with equal Manhattan distances d(x,y)=d(y,z). Let Representable require a single permutation of colors with blue and green exactly spheres of nonnegative integer radii a,b about coordinatewise opposite corners, all others red, D=sum L_i, D-a-b positive odd and max(2a+b,a+2b)<min L_i. The universal equivalence of Free and Representable is false.",
+      "proof_declaration": "Box85.refutation",
+      "statement_hash": "fd4e5628ffb8f1192731c46db89bd385f785fea2d3f7760ec7a5e64b6619883e"
+    }
+  ],
+  "clean_build": true,
+  "command": "nice -n 12 bash verify.sh",
+  "dependency_commits": {},
+  "exit_code": 0,
+  "external_computational_certificate": {
+    "depends_on_external_certificate": false,
+    "reason": "The core proof uses Lean arithmetic and finite cases. The Python enumeration is an independent check.",
+    "status": "PASS"
+  },
+  "hardware": "NVIDIA GB10, CPU verification",
+  "host": "spark-8f40",
+  "kernel_log": "evidence/kernel.log",
+  "kernel_log_sha256": "41ccc57730567580e4fc1b2b476c53392a4bba2e483bcb1392e004e0b0c3b122",
+  "local_replay_modules": [
+    "Box85",
+    "Contract",
+    "Audit"
+  ],
+  "project_module_count": 3,
+  "project_source_sha256": {
+    ".gitignore": "d8212dc589b8bcfe3b470e410bdf3c7e81d1ddf08c13b77ca8f272d31f89f3bc",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "check.py": "8e71bc52ac15d0703d54b983046ce5e2f474d3f94b27f0f5af7ff09ab3606400",
+    "counterexample.txt": "af1d38c02d95b9d0e59d05577eb3ec0ef4cf3ddf8ea14e34946ec4bd934c2ab4",
+    "lean/Audit.lean": "59c0f7dda0b8143e7d88a749e13220a0a323ed9df6e58f3e93f0630982a8665b",
+    "lean/Box85.lean": "f3b7cbdf5ebc2c6e5fd7c3a171a8aba6bd0661ab0d17ccc269f07d6c81dad282",
+    "lean/Contract.lean": "faa2c8dc9662f63aa9d03bf1c2d28cbeac9af848e0da301edac27d5cd2caada0",
+    "lean/lake-manifest.json": "83db2e227b02954e389e3d4b5d0383610ae1481f1c9d7ed2cda4d733674ba003",
+    "lean/lakefile.toml": "4bfefe07b900e57fd4e1c93765c431172d7ca6f5e050fff2b309da708cc532e6",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "verify.sh": "741c04418de3bdd3751a1822120c5ba3b922128c4afbe672b2f83cbd0fd458e7"
+  },
+  "schema": "spark-local-lean-v1",
+  "source_commit": "05d35107abb179e054e0038a52496b7917d97759",
+  "source_repo": "AlexZander-666/rainbow-free-path-boxes",
+  "toolchain": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "utc_date": "2026-12-27"
+}

@@ -1,0 +1,193 @@
+Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ordered, equal legs, off geodesic, rainbow (68880, 8244, 6268, 0)
+tested, admissible, matches even without parameter restrictions 3456 96 0
+one-cell negative control detected
+✔ [2/10] Built Box85 (1.7s)
+ℹ [5/10] Built Audit (363ms)
+info: Audit.lean:3:0: inductive Box85.Color : Type
+number of parameters: 0
+constructors:
+Box85.Color.red : Box85.Color
+Box85.Color.blue : Box85.Color
+Box85.Color.green : Box85.Color
+info: Audit.lean:4:0: @[reducible] def Box85.Box : {r : Nat} → (Fin r → Nat) → Type :=
+fun {r} L => (i : Fin r) → Fin (L i + 1)
+info: Audit.lean:5:0: def Box85.delta : Nat → Nat → Nat :=
+fun u v => u - v + (v - u)
+info: Audit.lean:6:0: def Box85.distance : {r : Nat} → {L : Fin r → Nat} → Box85.Box L → Box85.Box L → Nat :=
+fun {r} {L} x y => (List.ofFn fun i => Box85.delta ↑(x i) ↑(y i)).sum
+info: Audit.lean:7:0: def Box85.diameter : {r : Nat} → (Fin r → Nat) → Nat :=
+fun {r} L => (List.ofFn L).sum
+info: Audit.lean:8:0: def Box85.Exact : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c => ∀ (t : Box85.Color), ∃ x, c x = t
+info: Audit.lean:9:0: def Box85.Free : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c => ∀ (x y z : Box85.Box L), c x ≠ c y → c y ≠ c z → c x ≠ c z → Box85.distance x y ≠ Box85.distance y z
+info: Audit.lean:10:0: def Box85.Opposite : {r : Nat} → {L : Fin r → Nat} → Box85.Box L → Box85.Box L → Prop :=
+fun {r} {L} p q => ∀ (i : Fin r), ↑(p i) = 0 ∧ ↑(q i) = L i ∨ ↑(p i) = L i ∧ ↑(q i) = 0
+info: Audit.lean:11:0: def Box85.Parameters : {r : Nat} → (Fin r → Nat) → Nat → Nat → Prop :=
+fun {r} L a b =>
+  0 < Box85.diameter L - a - b ∧ (Box85.diameter L - a - b) % 2 = 1 ∧ ∀ (i : Fin r), max (2 * a + b) (a + 2 * b) < L i
+info: Audit.lean:12:0: def Box85.Representable : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c =>
+  ∃ R B G,
+    R ≠ B ∧
+      B ≠ G ∧
+        R ≠ G ∧
+          ∃ p q,
+            Box85.Opposite p q ∧
+              ∃ a b,
+                Box85.Parameters L a b ∧
+                  (∀ (x : Box85.Box L), c x = B ↔ Box85.distance p x = a) ∧
+                    (∀ (x : Box85.Box L), c x = G ↔ Box85.distance q x = b) ∧
+                      ∀ (x : Box85.Box L), c x = R ↔ Box85.distance p x ≠ a ∧ Box85.distance q x ≠ b
+info: Audit.lean:13:0: def Box85.Claim : Prop :=
+∀ (n : Nat),
+  2 ≤ n →
+    ∀ (s : Fin n → Nat),
+      (∀ (i : Fin n), 3 ≤ s i) →
+        ∀ (c : Box85.Box s → Box85.Color), Box85.Exact c → (Box85.Free c ↔ Box85.Representable c)
+info: Audit.lean:14:0: def Box85.sides : Fin 2 → Nat :=
+fun i => Fin.cases 5 (fun x => 6) i
+info: Audit.lean:15:0: @[reducible] def Box85.X : Type :=
+Box85.Box Box85.sides
+info: Audit.lean:16:0: def Box85.pt : Fin 6 → Fin 7 → Box85.X :=
+fun i j => Fin.cases i fun x => j
+info: Audit.lean:17:0: def Box85.level : Box85.X → Nat :=
+fun x => ↑(x 0) + ↑(x 1)
+info: Audit.lean:18:0: def Box85.ink : Box85.X → Box85.Color :=
+fun x =>
+  if Box85.level x = 11 then Box85.Color.green
+  else if Box85.level x = 0 ∨ Box85.level x = 2 then Box85.Color.blue else Box85.Color.red
+info: Audit.lean:19:0: Box85.legal (i : Fin 2) : 3 ≤ Box85.sides i
+info: Audit.lean:20:0: 'Box85.legal' depends on axioms: [propext]
+info: Audit.lean:21:0: Box85.onto : Box85.Exact Box85.ink
+info: Audit.lean:22:0: 'Box85.onto' depends on axioms: [propext]
+info: Audit.lean:23:0: Box85.metric (x y : Box85.X) : Box85.distance x y = Box85.delta ↑(x 0) ↑(y 0) + Box85.delta ↑(x 1) ↑(y 1)
+info: Audit.lean:24:0: 'Box85.metric' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:25:0: Box85.sym (x y : Box85.X) : Box85.distance x y = Box85.distance y x
+info: Audit.lean:26:0: 'Box85.sym' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:27:0: Box85.bounds (x : Box85.X) : ↑(x 0) ≤ 5 ∧ ↑(x 1) ≤ 6
+info: Audit.lean:28:0: 'Box85.bounds' depends on axioms: [propext]
+info: Audit.lean:29:0: Box85.greenLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.green) : Box85.level x = 11
+info: Audit.lean:30:0: 'Box85.greenLevel' depends on axioms: [propext]
+info: Audit.lean:31:0: Box85.blueLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.blue) : Box85.level x = 0 ∨ Box85.level x = 2
+info: Audit.lean:32:0: 'Box85.blueLevel' depends on axioms: [propext]
+info: Audit.lean:33:0: Box85.redLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.red) :
+  Box85.level x ≠ 0 ∧ Box85.level x ≠ 2 ∧ Box85.level x ≠ 11
+info: Audit.lean:34:0: 'Box85.redLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:35:0: Box85.fromGreen (g x : Box85.X) (hg : Box85.ink g = Box85.Color.green) : Box85.distance g x + Box85.level x = 11
+info: Audit.lean:36:0: 'Box85.fromGreen' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:37:0: Box85.threeCenters (b g u : Box85.X) (hb : Box85.ink b = Box85.Color.blue) (hg : Box85.ink g = Box85.Color.green)
+  (hu : Box85.ink u = Box85.Color.red) :
+  Box85.distance b g ≠ Box85.distance b u ∧
+    Box85.distance g b ≠ Box85.distance g u ∧ Box85.distance u b ≠ Box85.distance u g
+info: Audit.lean:38:0: 'Box85.threeCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:39:0: Box85.noRainbow : Box85.Free Box85.ink
+info: Audit.lean:40:0: 'Box85.noRainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: Box85.onlyGreen (p : Box85.X) (hp : ↑(p 0) = 0 ∨ ↑(p 0) = 5) (t : Box85.Color) (a : Nat)
+  (h : ∀ (x : Box85.X), Box85.ink x = t → Box85.distance p x = a) : t = Box85.Color.green
+info: Audit.lean:42:0: 'Box85.onlyGreen' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:43:0: Box85.noRepresentation : ¬Box85.Representable Box85.ink
+info: Audit.lean:44:0: 'Box85.noRepresentation' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:45:0: Box85.witness : Box85.Exact Box85.ink ∧ Box85.Free Box85.ink ∧ ¬Box85.Representable Box85.ink
+info: Audit.lean:46:0: 'Box85.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:47:0: Box85.refutation : ¬Box85.Claim
+info: Audit.lean:48:0: 'Box85.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8/10] Built Contract (251ms)
+Build completed successfully (10 jobs).
+inductive Box85.Color : Type
+number of parameters: 0
+constructors:
+Box85.Color.red : Box85.Color
+Box85.Color.blue : Box85.Color
+Box85.Color.green : Box85.Color
+@[reducible] def Box85.Box : {r : Nat} → (Fin r → Nat) → Type :=
+fun {r} L => (i : Fin r) → Fin (L i + 1)
+def Box85.delta : Nat → Nat → Nat :=
+fun u v => u - v + (v - u)
+def Box85.distance : {r : Nat} → {L : Fin r → Nat} → Box85.Box L → Box85.Box L → Nat :=
+fun {r} {L} x y => (List.ofFn fun i => Box85.delta ↑(x i) ↑(y i)).sum
+def Box85.diameter : {r : Nat} → (Fin r → Nat) → Nat :=
+fun {r} L => (List.ofFn L).sum
+def Box85.Exact : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c => ∀ (t : Box85.Color), ∃ x, c x = t
+def Box85.Free : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c => ∀ (x y z : Box85.Box L), c x ≠ c y → c y ≠ c z → c x ≠ c z → Box85.distance x y ≠ Box85.distance y z
+def Box85.Opposite : {r : Nat} → {L : Fin r → Nat} → Box85.Box L → Box85.Box L → Prop :=
+fun {r} {L} p q => ∀ (i : Fin r), ↑(p i) = 0 ∧ ↑(q i) = L i ∨ ↑(p i) = L i ∧ ↑(q i) = 0
+def Box85.Parameters : {r : Nat} → (Fin r → Nat) → Nat → Nat → Prop :=
+fun {r} L a b =>
+  0 < Box85.diameter L - a - b ∧ (Box85.diameter L - a - b) % 2 = 1 ∧ ∀ (i : Fin r), max (2 * a + b) (a + 2 * b) < L i
+def Box85.Representable : {r : Nat} → {L : Fin r → Nat} → (Box85.Box L → Box85.Color) → Prop :=
+fun {r} {L} c =>
+  ∃ R B G,
+    R ≠ B ∧
+      B ≠ G ∧
+        R ≠ G ∧
+          ∃ p q,
+            Box85.Opposite p q ∧
+              ∃ a b,
+                Box85.Parameters L a b ∧
+                  (∀ (x : Box85.Box L), c x = B ↔ Box85.distance p x = a) ∧
+                    (∀ (x : Box85.Box L), c x = G ↔ Box85.distance q x = b) ∧
+                      ∀ (x : Box85.Box L), c x = R ↔ Box85.distance p x ≠ a ∧ Box85.distance q x ≠ b
+def Box85.Claim : Prop :=
+∀ (n : Nat),
+  2 ≤ n →
+    ∀ (s : Fin n → Nat),
+      (∀ (i : Fin n), 3 ≤ s i) →
+        ∀ (c : Box85.Box s → Box85.Color), Box85.Exact c → (Box85.Free c ↔ Box85.Representable c)
+def Box85.sides : Fin 2 → Nat :=
+fun i => Fin.cases 5 (fun x => 6) i
+@[reducible] def Box85.X : Type :=
+Box85.Box Box85.sides
+def Box85.pt : Fin 6 → Fin 7 → Box85.X :=
+fun i j => Fin.cases i fun x => j
+def Box85.level : Box85.X → Nat :=
+fun x => ↑(x 0) + ↑(x 1)
+def Box85.ink : Box85.X → Box85.Color :=
+fun x =>
+  if Box85.level x = 11 then Box85.Color.green
+  else if Box85.level x = 0 ∨ Box85.level x = 2 then Box85.Color.blue else Box85.Color.red
+Box85.legal (i : Fin 2) : 3 ≤ Box85.sides i
+'Box85.legal' depends on axioms: [propext]
+Box85.onto : Box85.Exact Box85.ink
+'Box85.onto' depends on axioms: [propext]
+Box85.metric (x y : Box85.X) : Box85.distance x y = Box85.delta ↑(x 0) ↑(y 0) + Box85.delta ↑(x 1) ↑(y 1)
+'Box85.metric' depends on axioms: [propext, Quot.sound]
+Box85.sym (x y : Box85.X) : Box85.distance x y = Box85.distance y x
+'Box85.sym' depends on axioms: [propext, Quot.sound]
+Box85.bounds (x : Box85.X) : ↑(x 0) ≤ 5 ∧ ↑(x 1) ≤ 6
+'Box85.bounds' depends on axioms: [propext]
+Box85.greenLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.green) : Box85.level x = 11
+'Box85.greenLevel' depends on axioms: [propext]
+Box85.blueLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.blue) : Box85.level x = 0 ∨ Box85.level x = 2
+'Box85.blueLevel' depends on axioms: [propext]
+Box85.redLevel (x : Box85.X) (h : Box85.ink x = Box85.Color.red) :
+  Box85.level x ≠ 0 ∧ Box85.level x ≠ 2 ∧ Box85.level x ≠ 11
+'Box85.redLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Box85.fromGreen (g x : Box85.X) (hg : Box85.ink g = Box85.Color.green) : Box85.distance g x + Box85.level x = 11
+'Box85.fromGreen' depends on axioms: [propext, Quot.sound]
+Box85.threeCenters (b g u : Box85.X) (hb : Box85.ink b = Box85.Color.blue) (hg : Box85.ink g = Box85.Color.green)
+  (hu : Box85.ink u = Box85.Color.red) :
+  Box85.distance b g ≠ Box85.distance b u ∧
+    Box85.distance g b ≠ Box85.distance g u ∧ Box85.distance u b ≠ Box85.distance u g
+'Box85.threeCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Box85.noRainbow : Box85.Free Box85.ink
+'Box85.noRainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Box85.onlyGreen (p : Box85.X) (hp : ↑(p 0) = 0 ∨ ↑(p 0) = 5) (t : Box85.Color) (a : Nat)
+  (h : ∀ (x : Box85.X), Box85.ink x = t → Box85.distance p x = a) : t = Box85.Color.green
+'Box85.onlyGreen' depends on axioms: [propext, Quot.sound]
+Box85.noRepresentation : ¬Box85.Representable Box85.ink
+'Box85.noRepresentation' depends on axioms: [propext, Quot.sound]
+Box85.witness : Box85.Exact Box85.ink ∧ Box85.Free Box85.ink ∧ ¬Box85.Representable Box85.ink
+'Box85.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Box85.refutation : ¬Box85.Claim
+'Box85.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Box85
+replay Box85 exit 0
+replaying Contract
+replay Contract exit 0
+replaying Audit
+replay Audit exit 0
